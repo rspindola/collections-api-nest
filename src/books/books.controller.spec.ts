@@ -75,7 +75,7 @@ describe('BooksController', () => {
         book: bookResult,
         message: 'Successfully created book',
       });
-      expect(mockBooksService.store).toHaveBeenCalledWith(dto, 'cover_123.jpg');
+      expect(mockBooksService.store).toHaveBeenCalledWith(dto, file);
     });
 
     it('should store book without uploaded file', async () => {
@@ -125,11 +125,7 @@ describe('BooksController', () => {
         book: updatedBook,
         message: 'Successfully updated book',
       });
-      expect(mockBooksService.update).toHaveBeenCalledWith(
-        1,
-        dto,
-        'new_cover.jpg',
-      );
+      expect(mockBooksService.update).toHaveBeenCalledWith(1, dto, file);
     });
 
     it('should update book without uploaded file', async () => {

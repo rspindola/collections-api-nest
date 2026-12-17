@@ -1,14 +1,9 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BooksService } from './books.service';
 import { BooksRepository } from './repositories/books.repository';
-import { ConfigService } from '@nestjs/config';
+import { StorageService } from '../storage/storage.service';
 import { Book } from './entities/book.entity';
 import { PaginationDto } from '../common/dto/pagination.dto';
-import * as fs from 'fs/promises';
-
-jest.mock('fs/promises', () => ({
-  unlink: jest.fn().mockResolvedValue(undefined),
-}));
 
 describe('BooksService', () => {
   let service: BooksService;
@@ -22,8 +17,14 @@ describe('BooksService', () => {
     delete: jest.fn(),
   };
 
-  const mockConfigService = {
-    get: jest.fn().mockReturnValue('http://localhost:3000'),
+  const mockStorageService = {
+    uploadCover: jest.fn(),
+    deleteCover: jest.fn().mockResolvedValue(undefined),
+    resolveCoverUrl: jest.fn((cover?: string | null) => {
+      if (!cover) return null;
+      if (cover.startsWith('http')) return cover;
+      return `http://localhost:3000/storage/${cover}`;
+    }),
   };
 
   beforeEach(async () => {
@@ -35,8 +36,8 @@ describe('BooksService', () => {
           useValue: mockBooksRepository,
         },
         {
-          provide: ConfigService,
-          useValue: mockConfigService,
+          provide: StorageService,
+          useValue: mockStorageService,
         },
       ],
     }).compile();
@@ -119,30 +120,39 @@ describe('BooksService', () => {
   });
 
   describe('store', () => {
-    it('should store and format a new book', async () => {
+    it('should store and format a new book with uploaded cover', async () => {
       const dto = {
         title: 'New Book',
         collection_id: 2,
         publishedAt: '2026-01-01',
       };
+      const file = {
+        originalname: 'file.png',
+        mimetype: 'image/png',
+        buffer: Buffer.from('img'),
+      } as Express.Multer.File;
       const savedBook = {
         id: 5,
         title: 'New Book',
         collectionId: 2,
-        cover: 'covers/file.png',
+        cover: 'https://pub.r2.dev/covers/file.png',
         publishedAt: new Date('2026-01-01'),
         userBooks: [],
       } as unknown as Book;
 
+      mockStorageService.uploadCover.mockResolvedValue(
+        'https://pub.r2.dev/covers/file.png',
+      );
       mockBooksRepository.store.mockResolvedValue(savedBook);
 
-      const result = await service.store(dto, 'file.png');
+      const result = await service.store(dto, file);
 
       expect(result.title).toBe('New Book');
+      expect(mockStorageService.uploadCover).toHaveBeenCalledWith(file);
       expect(mockBooksRepository.store).toHaveBeenCalledWith({
         title: 'New Book',
         collectionId: 2,
-        cover: 'covers/file.png',
+        cover: 'https://pub.r2.dev/covers/file.png',
         publishedAt: new Date('2026-01-01'),
       });
     });
@@ -160,26 +170,37 @@ describe('BooksService', () => {
         collection_id: 3,
         publishedAt: '2026-02-02',
       };
+      const file = {
+        originalname: 'new.png',
+        mimetype: 'image/png',
+        buffer: Buffer.from('img'),
+      } as Express.Multer.File;
       const updatedBook = {
         id: 1,
         title: 'Updated Title',
         collectionId: 3,
-        cover: 'covers/new.png',
+        cover: 'https://pub.r2.dev/covers/new.png',
         publishedAt: new Date('2026-02-02'),
         userBooks: [],
       } as unknown as Book;
 
       mockBooksRepository.getById.mockResolvedValue(existingBook);
+      mockStorageService.uploadCover.mockResolvedValue(
+        'https://pub.r2.dev/covers/new.png',
+      );
       mockBooksRepository.update.mockResolvedValue(updatedBook);
 
-      const result = await service.update(1, dto, 'new.png');
+      const result = await service.update(1, dto, file);
 
-      expect(fs.unlink).toHaveBeenCalled();
+      expect(mockStorageService.deleteCover).toHaveBeenCalledWith(
+        'covers/old.png',
+      );
+      expect(mockStorageService.uploadCover).toHaveBeenCalledWith(file);
       expect(mockBooksRepository.getById).toHaveBeenCalledWith(1);
       expect(mockBooksRepository.update).toHaveBeenCalledWith(1, {
         title: 'Updated Title',
         collectionId: 3,
-        cover: 'covers/new.png',
+        cover: 'https://pub.r2.dev/covers/new.png',
         publishedAt: new Date('2026-02-02'),
       });
       expect(result.title).toBe('Updated Title');
@@ -200,7 +221,8 @@ describe('BooksService', () => {
 
       await service.update(1, dto);
 
-      expect(fs.unlink).not.toHaveBeenCalled();
+      expect(mockStorageService.deleteCover).not.toHaveBeenCalled();
+      expect(mockStorageService.uploadCover).not.toHaveBeenCalled();
       expect(mockBooksRepository.update).toHaveBeenCalledWith(1, {
         title: 'Updated Title',
       });
@@ -208,7 +230,7 @@ describe('BooksService', () => {
   });
 
   describe('delete', () => {
-    it('should delete book and unlink cover if it exists', async () => {
+    it('should delete book and remove cover if it exists', async () => {
       const book = {
         id: 1,
         title: 'To Delete',
@@ -219,7 +241,9 @@ describe('BooksService', () => {
 
       await service.delete(1);
 
-      expect(fs.unlink).toHaveBeenCalled();
+      expect(mockStorageService.deleteCover).toHaveBeenCalledWith(
+        'covers/delete.jpg',
+      );
       expect(mockBooksRepository.delete).toHaveBeenCalledWith(1);
     });
 
@@ -230,7 +254,7 @@ describe('BooksService', () => {
 
       await service.delete(1);
 
-      expect(fs.unlink).not.toHaveBeenCalled();
+      expect(mockStorageService.deleteCover).not.toHaveBeenCalled();
       expect(mockBooksRepository.delete).toHaveBeenCalledWith(1);
     });
   });

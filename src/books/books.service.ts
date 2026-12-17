@@ -1,31 +1,22 @@
 import { Injectable } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { BooksRepository } from './repositories/books.repository';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
 import { Book } from './entities/book.entity';
 import { BookFilterDto } from './dto/book-filter.dto';
 import { PaginatedResult } from '../common/interfaces/paginated-result.interface';
-import * as fs from 'fs/promises';
-import { join } from 'path';
+import { StorageService } from '../storage/storage.service';
 
 @Injectable()
 export class BooksService {
   constructor(
     private readonly booksRepository: BooksRepository,
-    private readonly configService: ConfigService,
+    private readonly storageService: StorageService,
   ) {}
 
   private formatBookCover(book: Book): Book {
     if (book && book.cover) {
-      const appUrl = this.configService.get<string>(
-        'APP_URL',
-        'http://localhost:3000',
-      );
-      // If it doesn't already have http, prefix it with the asset storage path
-      if (!book.cover.startsWith('http')) {
-        book.cover = `${appUrl}/storage/${book.cover}`;
-      }
+      book.cover = this.storageService.resolveCoverUrl(book.cover);
     }
     return book;
   }
@@ -44,18 +35,6 @@ export class BooksService {
       ...rest,
       userStatus,
     };
-  }
-
-  private async deleteCoverFile(coverPath: string) {
-    if (!coverPath) return;
-    try {
-      // coverPath in db is stored as 'covers/filename.ext'
-      // physical path is 'uploads/covers/filename.ext'
-      const fullPath = join(process.cwd(), 'uploads', coverPath);
-      await fs.unlink(fullPath);
-    } catch {
-      // File might not exist or already be deleted, ignore error
-    }
   }
 
   async getAll(
@@ -94,9 +73,14 @@ export class BooksService {
     return this.formatBook(book);
   }
 
-  async store(dto: CreateBookDto, coverFilename?: string): Promise<any> {
+  async store(
+    dto: CreateBookDto,
+    coverFile?: Express.Multer.File,
+  ): Promise<any> {
     const { collection_id, publishedAt, ...rest } = dto;
-    const coverPath = coverFilename ? `covers/${coverFilename}` : null;
+    const coverPath = coverFile
+      ? await this.storageService.uploadCover(coverFile)
+      : null;
     const publishedAtDate = publishedAt ? new Date(publishedAt) : null;
 
     const book = await this.booksRepository.store({
@@ -112,7 +96,7 @@ export class BooksService {
   async update(
     id: number,
     dto: UpdateBookDto,
-    newCoverFilename?: string,
+    newCoverFile?: Express.Multer.File,
   ): Promise<any> {
     const book = await this.booksRepository.getById(id);
     const { collection_id, publishedAt, ...rest } = dto;
@@ -126,12 +110,11 @@ export class BooksService {
       updateData.publishedAt = publishedAt ? new Date(publishedAt) : null;
     }
 
-    if (newCoverFilename) {
-      // Delete old cover if exists
+    if (newCoverFile) {
       if (book.cover) {
-        await this.deleteCoverFile(book.cover);
+        await this.storageService.deleteCover(book.cover);
       }
-      updateData.cover = `covers/${newCoverFilename}`;
+      updateData.cover = await this.storageService.uploadCover(newCoverFile);
     }
 
     const updatedBook = await this.booksRepository.update(id, updateData);
@@ -141,7 +124,7 @@ export class BooksService {
   async delete(id: number): Promise<any> {
     const book = await this.booksRepository.getById(id);
     if (book.cover) {
-      await this.deleteCoverFile(book.cover);
+      await this.storageService.deleteCover(book.cover);
     }
     await this.booksRepository.delete(id);
     return this.formatBook(book);

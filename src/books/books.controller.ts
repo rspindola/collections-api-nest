@@ -97,7 +97,7 @@ export class BooksController {
     @Body() dto: CreateBookDto,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    const result = await this.booksService.store(dto, file?.filename);
+    const result = await this.booksService.store(dto, file);
     return {
       success: true,
       data: result,
@@ -167,7 +167,7 @@ export class BooksController {
     @Body() dto: UpdateBookDto,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    const result = await this.booksService.update(+id, dto, file?.filename);
+    const result = await this.booksService.update(+id, dto, file);
     return {
       success: true,
       data: result,
