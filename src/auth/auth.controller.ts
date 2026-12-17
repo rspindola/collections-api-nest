@@ -53,7 +53,6 @@ export class AuthController {
     return {
       success: true,
       data: result,
-      user: result,
       message: 'User signed in',
     };
   }
@@ -81,7 +80,6 @@ export class AuthController {
     return {
       success: true,
       data: result,
-      user: result,
       message: 'User created successfully.',
     };
   }

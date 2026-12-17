@@ -101,7 +101,6 @@ export class BooksController {
     return {
       success: true,
       data: result,
-      book: result,
       message: 'Successfully created book',
     };
   }
@@ -129,8 +128,7 @@ export class BooksController {
     return {
       success: true,
       data: result,
-      book: result,
-      message: 'Successfully created show',
+      message: 'Successfully fetched book',
     };
   }
 
@@ -171,7 +169,6 @@ export class BooksController {
     return {
       success: true,
       data: result,
-      book: result,
       message: 'Successfully updated book',
     };
   }
@@ -201,8 +198,7 @@ export class BooksController {
     return {
       success: true,
       data: result,
-      book: result,
-      message: 'Successfully delete book',
+      message: 'Successfully deleted book',
     };
   }
 }

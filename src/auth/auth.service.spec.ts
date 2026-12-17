@@ -91,7 +91,6 @@ describe('AuthService', () => {
         access_token: 'jwt_token',
         id: 1,
         name: 'John Doe',
-        username: 'John Doe',
         email: 'john@example.com',
         role: 'user',
       });
@@ -157,7 +156,6 @@ describe('AuthService', () => {
         access_token: 'jwt_token',
         id: 1,
         name: 'John Doe',
-        username: 'John Doe',
         email: 'john@example.com',
         role: 'user',
       });

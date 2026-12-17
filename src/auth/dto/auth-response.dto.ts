@@ -7,13 +7,6 @@ export class AuthUserDto {
   @ApiProperty({ example: 'John Doe', description: 'Nome do usuário' })
   name: string;
 
-  @ApiProperty({
-    example: 'John Doe',
-    description:
-      'Nome de usuário (alias para name, mantido para retrocompatibilidade)',
-  })
-  username: string;
-
   @ApiProperty({ example: 'user@email.com', description: 'E-mail cadastrado' })
   email: string;
 

@@ -54,7 +54,6 @@ export class UsersController {
     return {
       success: true,
       data: result,
-      users: result,
       message: 'Successfully listed users',
     };
   }
@@ -91,7 +90,6 @@ export class UsersController {
     return {
       success: true,
       data: userData,
-      user: userData,
       message: 'User role updated successfully',
     };
   }
@@ -114,7 +112,6 @@ export class UsersController {
     return {
       success: true,
       data: user,
-      user,
       message: 'Successfully fetched profile',
     };
   }
@@ -136,7 +133,6 @@ export class UsersController {
     return {
       success: true,
       data: result,
-      user: result,
       message: 'Profile updated successfully',
     };
   }

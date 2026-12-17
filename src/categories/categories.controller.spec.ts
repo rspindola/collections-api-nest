@@ -67,7 +67,6 @@ describe('CategoriesController', () => {
       expect(result).toEqual({
         success: true,
         data: createdCategory,
-        category: createdCategory,
         message: 'Successfully created category',
       });
       expect(mockCategoriesService.store).toHaveBeenCalledWith(dto);
@@ -84,7 +83,6 @@ describe('CategoriesController', () => {
       expect(result).toEqual({
         success: true,
         data: category,
-        category,
         message: 'Successfully show category',
       });
       expect(mockCategoriesService.getById).toHaveBeenCalledWith(1);
@@ -106,7 +104,6 @@ describe('CategoriesController', () => {
       expect(result).toEqual({
         success: true,
         data: updatedCategory,
-        category: updatedCategory,
         message: 'Successfully updated category',
       });
       expect(mockCategoriesService.update).toHaveBeenCalledWith(1, dto);
@@ -124,7 +121,6 @@ describe('CategoriesController', () => {
       expect(result).toEqual({
         success: true,
         data: category,
-        category,
         message: 'Successfully delete category',
       });
       expect(mockCategoriesService.getById).toHaveBeenCalledWith(1);

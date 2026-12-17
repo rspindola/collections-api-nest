@@ -74,7 +74,6 @@ describe('CollectionsController', () => {
       expect(result).toEqual({
         success: true,
         data: createdCollection,
-        collection: createdCollection,
         message: 'Successfully created collection',
       });
       expect(mockCollectionsService.store).toHaveBeenCalledWith(dto);
@@ -91,7 +90,6 @@ describe('CollectionsController', () => {
       expect(result).toEqual({
         success: true,
         data: collection,
-        collection,
         message: 'Successfully show collection',
       });
       expect(mockCollectionsService.getById).toHaveBeenCalledWith(1);
@@ -109,7 +107,6 @@ describe('CollectionsController', () => {
       expect(result).toEqual({
         success: true,
         data: updatedCollection,
-        collection: updatedCollection,
         message: 'Successfully updated collection',
       });
       expect(mockCollectionsService.update).toHaveBeenCalledWith(1, dto);
@@ -127,7 +124,6 @@ describe('CollectionsController', () => {
       expect(result).toEqual({
         success: true,
         data: collection,
-        collection,
         message: 'Successfully delete collection',
       });
       expect(mockCollectionsService.getById).toHaveBeenCalledWith(1);

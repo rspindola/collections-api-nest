@@ -48,7 +48,6 @@ export class UserBooksController {
     return {
       success: true,
       data: result,
-      userBook: result,
       message: 'Successfully updated book status',
     };
   }
@@ -70,7 +69,6 @@ export class UserBooksController {
     return {
       success: true,
       data: result,
-      userBooks: result,
       message: 'Successfully listed user book statuses',
     };
   }
@@ -98,7 +96,6 @@ export class UserBooksController {
     return {
       success: true,
       data: result,
-      userBook: result,
       message: 'Successfully fetched book status',
     };
   }

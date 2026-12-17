@@ -41,7 +41,7 @@ describe('AuthController', () => {
       const serviceResult = {
         access_token: 'token',
         id: 1,
-        username: 'testuser',
+        name: 'testuser',
         email: 'test@example.com',
         role: 'user',
       };
@@ -52,7 +52,6 @@ describe('AuthController', () => {
       expect(result).toEqual({
         success: true,
         data: serviceResult,
-        user: serviceResult,
         message: 'User signed in',
       });
       expect(mockAuthService.login).toHaveBeenCalledWith(dto);
@@ -70,7 +69,7 @@ describe('AuthController', () => {
       const serviceResult = {
         access_token: 'token',
         id: 1,
-        username: 'Test User',
+        name: 'Test User',
         email: 'test@example.com',
         role: 'user',
       };
@@ -81,7 +80,6 @@ describe('AuthController', () => {
       expect(result).toEqual({
         success: true,
         data: serviceResult,
-        user: serviceResult,
         message: 'User created successfully.',
       });
       expect(mockAuthService.register).toHaveBeenCalledWith(dto);

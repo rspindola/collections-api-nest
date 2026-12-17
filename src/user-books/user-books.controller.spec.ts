@@ -53,7 +53,6 @@ describe('UserBooksController', () => {
       expect(result).toEqual({
         success: true,
         data: serviceResult,
-        userBook: serviceResult,
         message: 'Successfully updated book status',
       });
       expect(mockUserBooksService.upsert).toHaveBeenCalledWith(1, dto);
@@ -71,7 +70,6 @@ describe('UserBooksController', () => {
       expect(result).toEqual({
         success: true,
         data: serviceResult,
-        userBooks: serviceResult,
         message: 'Successfully listed user book statuses',
       });
       expect(mockUserBooksService.findByUser).toHaveBeenCalledWith(1);
@@ -94,7 +92,6 @@ describe('UserBooksController', () => {
       expect(result).toEqual({
         success: true,
         data: serviceResult,
-        userBook: serviceResult,
         message: 'Successfully fetched book status',
       });
       expect(mockUserBooksService.findOne).toHaveBeenCalledWith(1, 2);

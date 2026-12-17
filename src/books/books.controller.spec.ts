@@ -72,7 +72,6 @@ describe('BooksController', () => {
       expect(result).toEqual({
         success: true,
         data: bookResult,
-        book: bookResult,
         message: 'Successfully created book',
       });
       expect(mockBooksService.store).toHaveBeenCalledWith(dto, file);
@@ -103,8 +102,7 @@ describe('BooksController', () => {
       expect(result).toEqual({
         success: true,
         data: book,
-        book,
-        message: 'Successfully created show',
+        message: 'Successfully fetched book',
       });
       expect(mockBooksService.getById).toHaveBeenCalledWith(1, 1);
     });
@@ -122,7 +120,6 @@ describe('BooksController', () => {
       expect(result).toEqual({
         success: true,
         data: updatedBook,
-        book: updatedBook,
         message: 'Successfully updated book',
       });
       expect(mockBooksService.update).toHaveBeenCalledWith(1, dto, file);
@@ -149,8 +146,7 @@ describe('BooksController', () => {
       expect(result).toEqual({
         success: true,
         data: deletedBook,
-        book: deletedBook,
-        message: 'Successfully delete book',
+        message: 'Successfully deleted book',
       });
       expect(mockBooksService.delete).toHaveBeenCalledWith(1);
     });

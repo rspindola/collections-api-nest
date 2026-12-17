@@ -80,7 +80,6 @@ export class CategoriesController {
     return {
       success: true,
       data: result,
-      category: result,
       message: 'Successfully created category',
     };
   }
@@ -107,7 +106,6 @@ export class CategoriesController {
     return {
       success: true,
       data: result,
-      category: result,
       message: 'Successfully show category',
     };
   }
@@ -140,7 +138,6 @@ export class CategoriesController {
     return {
       success: true,
       data: result,
-      category: result,
       message: 'Successfully updated category',
     };
   }
@@ -171,7 +168,6 @@ export class CategoriesController {
     return {
       success: true,
       data: category,
-      category,
       message: 'Successfully delete category',
     };
   }

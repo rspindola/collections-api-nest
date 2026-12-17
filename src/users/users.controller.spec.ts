@@ -44,7 +44,6 @@ describe('UsersController', () => {
       expect(result).toEqual({
         success: true,
         data: usersList,
-        users: usersList,
         message: 'Successfully listed users',
       });
       expect(mockUsersService.findAll).toHaveBeenCalled();
@@ -72,7 +71,6 @@ describe('UsersController', () => {
       expect(result).toEqual({
         success: true,
         data: userData,
-        user: userData,
         message: 'User role updated successfully',
       });
       expect(mockUsersService.updateRole).toHaveBeenCalledWith(2, 'admin');
@@ -93,10 +91,9 @@ describe('UsersController', () => {
       expect(result).toEqual({
         success: true,
         data: expect.objectContaining({ id: 1, name: 'User 1' }),
-        user: expect.objectContaining({ id: 1, name: 'User 1' }),
         message: 'Successfully fetched profile',
       });
-      expect(result.user.password).toBeUndefined();
+      expect(result.data.password).toBeUndefined();
       expect(mockUsersService.findById).toHaveBeenCalledWith(1);
     });
   });
@@ -112,7 +109,6 @@ describe('UsersController', () => {
       expect(result).toEqual({
         success: true,
         data: updatedUser,
-        user: updatedUser,
         message: 'Profile updated successfully',
       });
       expect(mockUsersService.updateProfile).toHaveBeenCalledWith(1, dto);

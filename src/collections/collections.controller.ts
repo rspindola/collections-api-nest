@@ -80,7 +80,6 @@ export class CollectionsController {
     return {
       success: true,
       data: result,
-      collection: result,
       message: 'Successfully created collection',
     };
   }
@@ -108,7 +107,6 @@ export class CollectionsController {
     return {
       success: true,
       data: result,
-      collection: result,
       message: 'Successfully show collection',
     };
   }
@@ -139,7 +137,6 @@ export class CollectionsController {
     return {
       success: true,
       data: result,
-      collection: result,
       message: 'Successfully updated collection',
     };
   }
@@ -170,7 +167,6 @@ export class CollectionsController {
     return {
       success: true,
       data: collection,
-      collection,
       message: 'Successfully delete collection',
     };
   }
