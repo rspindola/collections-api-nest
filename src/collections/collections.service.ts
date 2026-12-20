@@ -29,7 +29,7 @@ export class CollectionsService {
     };
   }
 
-  async getById(id: number) {
+  async getById(id: string) {
     return this.collectionsRepository.getById(id);
   }
 
@@ -41,7 +41,7 @@ export class CollectionsService {
     });
   }
 
-  async update(id: number, dto: UpdateCollectionDto) {
+  async update(id: string, dto: UpdateCollectionDto) {
     const { category_id, ...rest } = dto;
     const updateData: any = { ...rest };
     if (category_id !== undefined) {
@@ -50,7 +50,7 @@ export class CollectionsService {
     return this.collectionsRepository.update(id, updateData);
   }
 
-  async delete(id: number) {
+  async delete(id: string) {
     return this.collectionsRepository.delete(id);
   }
 }

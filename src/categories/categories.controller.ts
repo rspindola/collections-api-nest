@@ -6,6 +6,7 @@ import {
   Delete,
   Body,
   Param,
+  ParseUUIDPipe,
   Query,
   UseGuards,
   HttpCode,
@@ -91,9 +92,9 @@ export class CategoriesController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da categoria',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da categoria',
   })
   @ApiStandardResponse({
     type: CategoryResponseDto,
@@ -101,8 +102,8 @@ export class CategoriesController {
   })
   @ApiNotFoundResponse('Categoria não encontrada com o ID informado.')
   @ApiAuthUnauthorizedResponse()
-  async show(@Param('id') id: string) {
-    const result = await this.categoriesService.getById(+id);
+  async show(@Param('id', ParseUUIDPipe) id: string) {
+    const result = await this.categoriesService.getById(id);
     return {
       success: true,
       data: result,
@@ -120,9 +121,9 @@ export class CategoriesController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da categoria a ser atualizada',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da categoria a ser atualizada',
   })
   @ApiStandardResponse({
     type: CategoryResponseDto,
@@ -133,8 +134,11 @@ export class CategoriesController {
   @ApiValidationErrorResponse('Dados inválidos para atualização.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async update(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
-    const result = await this.categoriesService.update(+id, dto);
+  async update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateCategoryDto,
+  ) {
+    const result = await this.categoriesService.update(id, dto);
     return {
       success: true,
       data: result,
@@ -151,9 +155,9 @@ export class CategoriesController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da categoria a ser removida',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da categoria a ser removida',
   })
   @ApiStandardResponse({
     type: CategoryResponseDto,
@@ -162,9 +166,9 @@ export class CategoriesController {
   @ApiNotFoundResponse('Categoria não encontrada.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async destroy(@Param('id') id: string) {
-    const category = await this.categoriesService.getById(+id);
-    await this.categoriesService.delete(+id);
+  async destroy(@Param('id', ParseUUIDPipe) id: string) {
+    const category = await this.categoriesService.getById(id);
+    await this.categoriesService.delete(id);
     return {
       success: true,
       data: category,

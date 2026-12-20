@@ -6,6 +6,7 @@ import {
   Delete,
   Body,
   Param,
+  ParseUUIDPipe,
   Query,
   UseGuards,
   HttpCode,
@@ -92,9 +93,9 @@ export class CollectionsController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da coleção',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da coleção',
   })
   @ApiStandardResponse({
     type: CollectionResponseDto,
@@ -102,8 +103,8 @@ export class CollectionsController {
   })
   @ApiNotFoundResponse('Coleção não encontrada com o ID informado.')
   @ApiAuthUnauthorizedResponse()
-  async show(@Param('id') id: string) {
-    const result = await this.collectionsService.getById(+id);
+  async show(@Param('id', ParseUUIDPipe) id: string) {
+    const result = await this.collectionsService.getById(id);
     return {
       success: true,
       data: result,
@@ -120,9 +121,9 @@ export class CollectionsController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da coleção',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da coleção',
   })
   @ApiStandardResponse({
     type: CollectionResponseDto,
@@ -132,8 +133,11 @@ export class CollectionsController {
   @ApiValidationErrorResponse('Dados inválidos para atualização.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async update(@Param('id') id: string, @Body() dto: UpdateCollectionDto) {
-    const result = await this.collectionsService.update(+id, dto);
+  async update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateCollectionDto,
+  ) {
+    const result = await this.collectionsService.update(id, dto);
     return {
       success: true,
       data: result,
@@ -150,9 +154,9 @@ export class CollectionsController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico da coleção',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID da coleção',
   })
   @ApiStandardResponse({
     type: CollectionResponseDto,
@@ -161,9 +165,9 @@ export class CollectionsController {
   @ApiNotFoundResponse('Coleção não encontrada.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async destroy(@Param('id') id: string) {
-    const collection = await this.collectionsService.getById(+id);
-    await this.collectionsService.delete(+id);
+  async destroy(@Param('id', ParseUUIDPipe) id: string) {
+    const collection = await this.collectionsService.getById(id);
+    await this.collectionsService.delete(id);
     return {
       success: true,
       data: collection,

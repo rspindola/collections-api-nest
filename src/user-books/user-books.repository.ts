@@ -11,8 +11,8 @@ export class UserBooksRepository {
   ) {}
 
   async upsert(
-    userId: number,
-    bookId: number,
+    userId: string,
+    bookId: string,
     data: { hasRead?: boolean; haveBought?: boolean },
   ): Promise<UserBook> {
     let userBook = await this.repo.findOne({ where: { userId, bookId } });
@@ -30,7 +30,7 @@ export class UserBooksRepository {
     return this.repo.save(userBook);
   }
 
-  async findByUser(userId: number): Promise<UserBook[]> {
+  async findByUser(userId: string): Promise<UserBook[]> {
     return this.repo.find({
       where: { userId },
       relations: { book: true },
@@ -38,7 +38,7 @@ export class UserBooksRepository {
     });
   }
 
-  async findOne(userId: number, bookId: number): Promise<UserBook | null> {
+  async findOne(userId: string, bookId: string): Promise<UserBook | null> {
     return this.repo.findOne({ where: { userId, bookId } });
   }
 }

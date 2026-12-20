@@ -104,7 +104,7 @@ describe('BooksController', () => {
         data: book,
         message: 'Successfully fetched book',
       });
-      expect(mockBooksService.getById).toHaveBeenCalledWith(1, 1);
+      expect(mockBooksService.getById).toHaveBeenCalledWith('1', 1);
     });
   });
 
@@ -122,7 +122,7 @@ describe('BooksController', () => {
         data: updatedBook,
         message: 'Successfully updated book',
       });
-      expect(mockBooksService.update).toHaveBeenCalledWith(1, dto, file);
+      expect(mockBooksService.update).toHaveBeenCalledWith('1', dto, file);
     });
 
     it('should update book without uploaded file', async () => {
@@ -132,7 +132,7 @@ describe('BooksController', () => {
 
       await controller.update('1', dto, undefined);
 
-      expect(mockBooksService.update).toHaveBeenCalledWith(1, dto, undefined);
+      expect(mockBooksService.update).toHaveBeenCalledWith('1', dto, undefined);
     });
   });
 
@@ -148,7 +148,7 @@ describe('BooksController', () => {
         data: deletedBook,
         message: 'Successfully deleted book',
       });
-      expect(mockBooksService.delete).toHaveBeenCalledWith(1);
+      expect(mockBooksService.delete).toHaveBeenCalledWith('1');
     });
   });
 });

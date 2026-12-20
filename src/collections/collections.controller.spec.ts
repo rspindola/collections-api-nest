@@ -92,7 +92,7 @@ describe('CollectionsController', () => {
         data: collection,
         message: 'Successfully show collection',
       });
-      expect(mockCollectionsService.getById).toHaveBeenCalledWith(1);
+      expect(mockCollectionsService.getById).toHaveBeenCalledWith('1');
     });
   });
 
@@ -109,7 +109,7 @@ describe('CollectionsController', () => {
         data: updatedCollection,
         message: 'Successfully updated collection',
       });
-      expect(mockCollectionsService.update).toHaveBeenCalledWith(1, dto);
+      expect(mockCollectionsService.update).toHaveBeenCalledWith('1', dto);
     });
   });
 
@@ -126,8 +126,8 @@ describe('CollectionsController', () => {
         data: collection,
         message: 'Successfully delete collection',
       });
-      expect(mockCollectionsService.getById).toHaveBeenCalledWith(1);
-      expect(mockCollectionsService.delete).toHaveBeenCalledWith(1);
+      expect(mockCollectionsService.getById).toHaveBeenCalledWith('1');
+      expect(mockCollectionsService.delete).toHaveBeenCalledWith('1');
     });
   });
 });

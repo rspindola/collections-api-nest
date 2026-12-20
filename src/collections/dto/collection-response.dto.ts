@@ -5,13 +5,13 @@ import { BookStatus, BookGender } from '../../common/enums';
 
 export class CollectionResponseDto {
   @ApiProperty({ example: 1, description: 'ID identificador da coleção' })
-  id: number;
+  id: string;
 
   @ApiProperty({
     example: 1,
     description: 'ID da categoria à qual a coleção pertence',
   })
-  categoryId: number;
+  categoryId: string;
 
   @ApiProperty({
     example: 'Dragon Ball Deluxe',

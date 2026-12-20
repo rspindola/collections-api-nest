@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsNumber, IsBoolean } from 'class-validator';
+import { IsOptional, IsString, IsUUID, IsBoolean } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { PaginationDto } from '../../common/dto/pagination.dto';
@@ -13,22 +13,20 @@ export class BookFilterDto extends PaginationDto {
   search?: string;
 
   @ApiPropertyOptional({
-    example: 1,
+    example: '550e8400-e29b-41d4-a716-446655440000',
     description: 'Filtrar livros pertencentes a uma coleção específica',
   })
   @IsOptional()
-  @Transform(({ value }) => (value !== undefined ? Number(value) : undefined))
-  @IsNumber()
-  collection_id?: number;
+  @IsUUID()
+  collection_id?: string;
 
   @ApiPropertyOptional({
-    example: 1,
+    example: '550e8400-e29b-41d4-a716-446655440000',
     description: 'Filtrar livros por categoria temática (via coleção)',
   })
   @IsOptional()
-  @Transform(({ value }) => (value !== undefined ? Number(value) : undefined))
-  @IsNumber()
-  category_id?: number;
+  @IsUUID()
+  category_id?: string;
 
   @ApiPropertyOptional({
     example: true,

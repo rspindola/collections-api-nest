@@ -4,6 +4,7 @@ import {
   Put,
   Body,
   Param,
+  ParseUUIDPipe,
   UseGuards,
   Request,
 } from '@nestjs/common';
@@ -67,9 +68,9 @@ export class UsersController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico do usuário',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID do usuário',
   })
   @ApiStandardResponse({
     type: UserResponseDto,
@@ -79,8 +80,11 @@ export class UsersController {
   @ApiValidationErrorResponse('Valor de role inválido.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async updateRole(@Param('id') id: string, @Body() dto: UpdateRoleDto) {
-    const result = await this.usersService.updateRole(+id, dto.role);
+  async updateRole(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateRoleDto,
+  ) {
+    const result = await this.usersService.updateRole(id, dto.role);
     const userData = {
       id: result.id,
       name: result.name,

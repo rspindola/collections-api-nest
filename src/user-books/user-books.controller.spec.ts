@@ -94,7 +94,7 @@ describe('UserBooksController', () => {
         data: serviceResult,
         message: 'Successfully fetched book status',
       });
-      expect(mockUserBooksService.findOne).toHaveBeenCalledWith(1, 2);
+      expect(mockUserBooksService.findOne).toHaveBeenCalledWith(1, '2');
     });
   });
 });

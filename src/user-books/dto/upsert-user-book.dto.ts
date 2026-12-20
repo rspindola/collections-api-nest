@@ -1,13 +1,12 @@
-import { IsBoolean, IsNotEmpty, IsNumber, IsOptional } from 'class-validator';
+import { IsBoolean, IsNotEmpty, IsOptional, IsUUID } from 'class-validator';
 import { Transform } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UpsertUserBookDto {
-  @ApiProperty({ example: 1 })
-  @Transform(({ value }) => Number(value))
-  @IsNumber()
+  @ApiProperty({ example: '550e8400-e29b-41d4-a716-446655440000' })
+  @IsUUID()
   @IsNotEmpty()
-  bookId: number;
+  bookId: string;
 
   @ApiPropertyOptional({ example: true })
   @Transform(

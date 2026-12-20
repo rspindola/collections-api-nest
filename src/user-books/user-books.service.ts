@@ -7,18 +7,18 @@ import { UserBook } from './entities/user-book.entity';
 export class UserBooksService {
   constructor(private readonly userBooksRepository: UserBooksRepository) {}
 
-  async upsert(userId: number, dto: UpsertUserBookDto): Promise<UserBook> {
+  async upsert(userId: string, dto: UpsertUserBookDto): Promise<UserBook> {
     return this.userBooksRepository.upsert(userId, dto.bookId, {
       hasRead: dto.hasRead,
       haveBought: dto.haveBought,
     });
   }
 
-  async findByUser(userId: number): Promise<UserBook[]> {
+  async findByUser(userId: string): Promise<UserBook[]> {
     return this.userBooksRepository.findByUser(userId);
   }
 
-  async findOne(userId: number, bookId: number): Promise<Partial<UserBook>> {
+  async findOne(userId: string, bookId: string): Promise<Partial<UserBook>> {
     const result = await this.userBooksRepository.findOne(userId, bookId);
     if (result) {
       return result;

@@ -29,7 +29,7 @@ export class CategoriesService {
     };
   }
 
-  async getById(id: number) {
+  async getById(id: string) {
     return this.categoriesRepository.getById(id);
   }
 
@@ -41,7 +41,7 @@ export class CategoriesService {
     });
   }
 
-  async update(id: number, dto: UpdateCategoryDto) {
+  async update(id: string, dto: UpdateCategoryDto) {
     const updateData: any = {};
     if (dto.name) {
       updateData.name = dto.name;
@@ -50,7 +50,7 @@ export class CategoriesService {
     return this.categoriesRepository.update(id, updateData);
   }
 
-  async delete(id: number) {
+  async delete(id: string) {
     return this.categoriesRepository.delete(id);
   }
 }

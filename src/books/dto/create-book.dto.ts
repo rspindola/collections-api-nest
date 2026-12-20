@@ -3,6 +3,7 @@ import {
   IsString,
   IsNumber,
   IsOptional,
+  IsUUID,
   MaxLength,
 } from 'class-validator';
 import { Transform } from 'class-transformer';
@@ -21,11 +22,10 @@ export class CreateBookDto {
   @MaxLength(900)
   description: string;
 
-  @ApiProperty({ example: 1 })
-  @Transform(({ value }) => (value !== undefined ? Number(value) : undefined))
-  @IsNumber()
+  @ApiProperty({ example: '550e8400-e29b-41d4-a716-446655440000' })
+  @IsUUID()
   @IsNotEmpty()
-  collection_id: number;
+  collection_id: string;
 
   @ApiPropertyOptional({ example: '2003-03-03' })
   @IsOptional()

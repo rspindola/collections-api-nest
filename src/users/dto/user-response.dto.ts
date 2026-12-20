@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class UserResponseDto {
   @ApiProperty({ example: 1, description: 'ID identificador do usuário' })
-  id: number;
+  id: string;
 
   @ApiProperty({ example: 'John Doe', description: 'Nome do usuário' })
   name: string;

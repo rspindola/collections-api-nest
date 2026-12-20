@@ -38,7 +38,7 @@ export class BooksService {
   }
 
   async getAll(
-    userId: number,
+    userId: string,
     filter: BookFilterDto = {},
   ): Promise<PaginatedResult<any>> {
     const page = filter.page || 1;
@@ -68,7 +68,7 @@ export class BooksService {
     };
   }
 
-  async getById(id: number, userId: number): Promise<any> {
+  async getById(id: string, userId: string): Promise<any> {
     const book = await this.booksRepository.getByIdWithUserStatus(id, userId);
     return this.formatBook(book);
   }
@@ -94,7 +94,7 @@ export class BooksService {
   }
 
   async update(
-    id: number,
+    id: string,
     dto: UpdateBookDto,
     newCoverFile?: Express.Multer.File,
   ): Promise<any> {
@@ -121,7 +121,7 @@ export class BooksService {
     return this.formatBook(updatedBook);
   }
 
-  async delete(id: number): Promise<any> {
+  async delete(id: string): Promise<any> {
     const book = await this.booksRepository.getById(id);
     if (book.cover) {
       await this.storageService.deleteCover(book.cover);

@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 export class CategoryResponseDto {
   @ApiProperty({ example: 1, description: 'ID identificador da categoria' })
-  id: number;
+  id: string;
 
   @ApiProperty({ example: 'Mangás', description: 'Nome da categoria' })
   name: string;

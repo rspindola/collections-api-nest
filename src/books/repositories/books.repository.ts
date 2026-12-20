@@ -15,13 +15,13 @@ export class BooksRepository {
   }
 
   async findPaginatedWithUserStatus(
-    userId: number,
+    userId: string,
     page: number,
     limit: number,
     filters: {
       search?: string;
-      collection_id?: number;
-      category_id?: number;
+      collection_id?: string;
+      category_id?: string;
       hasRead?: boolean;
       haveBought?: boolean;
     } = {},
@@ -71,14 +71,15 @@ export class BooksRepository {
       );
     }
 
-    qb.orderBy('book.id', 'ASC')
+    qb.orderBy('book.createdAt', 'ASC')
+      .addOrderBy('book.name', 'ASC')
       .skip((page - 1) * limit)
       .take(limit);
 
     return qb.getManyAndCount();
   }
 
-  async getById(id: number): Promise<Book> {
+  async getById(id: string): Promise<Book> {
     const book = await this.repo.findOne({ where: { id } });
     if (!book) {
       throw new NotFoundException(`Book with ID ${id} not found`);
@@ -86,7 +87,7 @@ export class BooksRepository {
     return book;
   }
 
-  async getByIdWithUserStatus(id: number, userId: number): Promise<Book> {
+  async getByIdWithUserStatus(id: string, userId: string): Promise<Book> {
     const qb = this.repo.createQueryBuilder('book');
 
     qb.leftJoinAndSelect(
@@ -108,12 +109,12 @@ export class BooksRepository {
     return this.repo.save(book);
   }
 
-  async update(id: number, data: Partial<Book>): Promise<Book> {
+  async update(id: string, data: Partial<Book>): Promise<Book> {
     await this.repo.update(id, data);
     return this.getById(id);
   }
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await this.repo.delete(id);
   }
 }

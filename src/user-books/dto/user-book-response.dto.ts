@@ -3,13 +3,13 @@ import { BookResponseDto } from '../../books/dto/book-response.dto';
 
 export class UserBookResponseDto {
   @ApiProperty({ example: 1, description: 'ID identificador do vínculo' })
-  id: number;
+  id: string;
 
   @ApiProperty({ example: 1, description: 'ID do usuário proprietário' })
-  userId: number;
+  userId: string;
 
   @ApiProperty({ example: 42, description: 'ID do livro' })
-  bookId: number;
+  bookId: string;
 
   @ApiProperty({
     example: true,

@@ -18,13 +18,13 @@ export class UserBookStatusDto {
 
 export class BookResponseDto {
   @ApiProperty({ example: 1, description: 'ID identificador do livro' })
-  id: number;
+  id: string;
 
   @ApiProperty({
     example: 1,
     description: 'ID da coleção à qual o livro pertence',
   })
-  collectionId: number;
+  collectionId: string;
 
   @ApiProperty({
     example: 'Naruto Vol. 1',

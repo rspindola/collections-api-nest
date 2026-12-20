@@ -85,7 +85,7 @@ describe('CategoriesController', () => {
         data: category,
         message: 'Successfully show category',
       });
-      expect(mockCategoriesService.getById).toHaveBeenCalledWith(1);
+      expect(mockCategoriesService.getById).toHaveBeenCalledWith('1');
     });
   });
 
@@ -106,7 +106,7 @@ describe('CategoriesController', () => {
         data: updatedCategory,
         message: 'Successfully updated category',
       });
-      expect(mockCategoriesService.update).toHaveBeenCalledWith(1, dto);
+      expect(mockCategoriesService.update).toHaveBeenCalledWith('1', dto);
     });
   });
 
@@ -123,8 +123,8 @@ describe('CategoriesController', () => {
         data: category,
         message: 'Successfully delete category',
       });
-      expect(mockCategoriesService.getById).toHaveBeenCalledWith(1);
-      expect(mockCategoriesService.delete).toHaveBeenCalledWith(1);
+      expect(mockCategoriesService.getById).toHaveBeenCalledWith('1');
+      expect(mockCategoriesService.delete).toHaveBeenCalledWith('1');
     });
   });
 });

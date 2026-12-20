@@ -73,7 +73,7 @@ describe('UsersController', () => {
         data: userData,
         message: 'User role updated successfully',
       });
-      expect(mockUsersService.updateRole).toHaveBeenCalledWith(2, 'admin');
+      expect(mockUsersService.updateRole).toHaveBeenCalledWith('2', 'admin');
     });
   });
 

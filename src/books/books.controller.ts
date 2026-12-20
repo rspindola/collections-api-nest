@@ -6,6 +6,7 @@ import {
   Delete,
   Body,
   Param,
+  ParseUUIDPipe,
   Query,
   Request,
   UseGuards,
@@ -113,9 +114,9 @@ export class BooksController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico do livro',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID do livro',
   })
   @ApiStandardResponse({
     type: BookResponseDto,
@@ -123,8 +124,11 @@ export class BooksController {
   })
   @ApiNotFoundResponse('Livro não encontrado com o ID informado.')
   @ApiAuthUnauthorizedResponse()
-  async show(@Request() req: any, @Param('id') id: string) {
-    const result = await this.booksService.getById(+id, req.user.id);
+  async show(
+    @Request() req: any,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    const result = await this.booksService.getById(id, req.user.id);
     return {
       success: true,
       data: result,
@@ -142,9 +146,9 @@ export class BooksController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico do livro',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID do livro',
   })
   @ApiBody({
     type: UpdateBookUploadDto,
@@ -161,11 +165,11 @@ export class BooksController {
   @ApiForbiddenAccessResponse()
   @UseInterceptors(FileInterceptor('cover', multerOptions))
   async update(
-    @Param('id') id: string,
+    @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateBookDto,
     @UploadedFile() file?: Express.Multer.File,
   ) {
-    const result = await this.booksService.update(+id, dto, file);
+    const result = await this.booksService.update(id, dto, file);
     return {
       success: true,
       data: result,
@@ -182,9 +186,9 @@ export class BooksController {
   })
   @ApiParam({
     name: 'id',
-    type: Number,
-    example: 1,
-    description: 'ID numérico do livro',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID do livro',
   })
   @ApiStandardResponse({
     type: BookResponseDto,
@@ -193,8 +197,8 @@ export class BooksController {
   @ApiNotFoundResponse('Livro não encontrado.')
   @ApiAuthUnauthorizedResponse()
   @ApiForbiddenAccessResponse()
-  async destroy(@Param('id') id: string) {
-    const result = await this.booksService.delete(+id);
+  async destroy(@Param('id', ParseUUIDPipe) id: string) {
+    const result = await this.booksService.delete(id);
     return {
       success: true,
       data: result,

@@ -25,7 +25,7 @@ export class CategoriesRepository {
     });
   }
 
-  async getById(id: number): Promise<Category> {
+  async getById(id: string): Promise<Category> {
     const category = await this.repo.findOne({ where: { id } });
     if (!category) {
       throw new NotFoundException(`Category with ID ${id} not found`);
@@ -38,12 +38,12 @@ export class CategoriesRepository {
     return this.repo.save(category);
   }
 
-  async update(id: number, data: Partial<Category>): Promise<Category> {
+  async update(id: string, data: Partial<Category>): Promise<Category> {
     await this.repo.update(id, data);
     return this.getById(id);
   }
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await this.repo.delete(id);
   }
 }

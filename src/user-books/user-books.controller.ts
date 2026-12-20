@@ -4,6 +4,7 @@ import {
   Put,
   Body,
   Param,
+  ParseUUIDPipe,
   UseGuards,
   Request,
 } from '@nestjs/common';
@@ -81,9 +82,9 @@ export class UserBooksController {
   })
   @ApiParam({
     name: 'bookId',
-    type: Number,
-    example: 1,
-    description: 'ID numérico do livro',
+    type: String,
+    example: '550e8400-e29b-41d4-a716-446655440000',
+    description: 'UUID do livro',
   })
   @ApiStandardResponse({
     type: UserBookResponseDto,
@@ -91,8 +92,11 @@ export class UserBooksController {
   })
   @ApiNotFoundResponse('Status não encontrado para o livro especificado.')
   @ApiAuthUnauthorizedResponse()
-  async show(@Request() req: any, @Param('bookId') bookId: string) {
-    const result = await this.userBooksService.findOne(req.user.id, +bookId);
+  async show(
+    @Request() req: any,
+    @Param('bookId', ParseUUIDPipe) bookId: string,
+  ) {
+    const result = await this.userBooksService.findOne(req.user.id, bookId);
     return {
       success: true,
       data: result,

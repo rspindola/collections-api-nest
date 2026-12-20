@@ -20,7 +20,7 @@ export class UsersService {
     return this.userRepository.findOne({ where: { email } });
   }
 
-  async findById(id: number): Promise<User> {
+  async findById(id: string): Promise<User> {
     const user = await this.userRepository.findOne({ where: { id } });
     if (!user) {
       throw new NotFoundException(`User with ID ${id} not found`);
@@ -46,13 +46,13 @@ export class UsersService {
     });
   }
 
-  async updateRole(id: number, role: 'admin' | 'user'): Promise<User> {
+  async updateRole(id: string, role: 'admin' | 'user'): Promise<User> {
     const user = await this.findById(id);
     user.role = role;
     return this.userRepository.save(user);
   }
 
-  async updateProfile(id: number, dto: UpdateProfileDto): Promise<User> {
+  async updateProfile(id: string, dto: UpdateProfileDto): Promise<User> {
     const user = await this.findById(id);
 
     if (dto.email && dto.email !== user.email) {

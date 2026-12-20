@@ -10,8 +10,8 @@ import { Collection } from '../../collections/entities/collection.entity';
 
 @Entity('categories')
 export class Category {
-  @PrimaryGeneratedColumn('increment', { type: 'bigint', unsigned: true })
-  id: number;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
   @Column({ type: 'varchar', length: 255 })
   name: string;

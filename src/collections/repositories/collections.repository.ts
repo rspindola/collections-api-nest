@@ -26,7 +26,7 @@ export class CollectionsRepository {
     });
   }
 
-  async getById(id: number): Promise<Collection> {
+  async getById(id: string): Promise<Collection> {
     const collection = await this.repo.findOne({
       where: { id },
       relations: { books: true },
@@ -42,12 +42,12 @@ export class CollectionsRepository {
     return this.repo.save(collection);
   }
 
-  async update(id: number, data: Partial<Collection>): Promise<Collection> {
+  async update(id: string, data: Partial<Collection>): Promise<Collection> {
     await this.repo.update(id, data);
     return this.getById(id);
   }
 
-  async delete(id: number): Promise<void> {
+  async delete(id: string): Promise<void> {
     await this.repo.delete(id);
   }
 }

@@ -14,14 +14,14 @@ import { Book } from '../../books/entities/book.entity';
 @Entity('user_books')
 @Unique(['userId', 'bookId'])
 export class UserBook {
-  @PrimaryGeneratedColumn('increment', { type: 'bigint', unsigned: true })
-  id: number;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-  @Column({ name: 'user_id', type: 'bigint', unsigned: true })
-  userId: number;
+  @Column({ name: 'user_id', type: 'char', length: 36 })
+  userId: string;
 
-  @Column({ name: 'book_id', type: 'bigint', unsigned: true })
-  bookId: number;
+  @Column({ name: 'book_id', type: 'char', length: 36 })
+  bookId: string;
 
   @Column({ name: 'has_read', type: 'boolean', default: false })
   hasRead: boolean;

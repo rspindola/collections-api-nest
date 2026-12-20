@@ -13,11 +13,11 @@ import { Book } from '../../books/entities/book.entity';
 
 @Entity('collections')
 export class Collection {
-  @PrimaryGeneratedColumn('increment', { type: 'bigint', unsigned: true })
-  id: number;
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
 
-  @Column({ name: 'category_id', type: 'bigint', unsigned: true })
-  categoryId: number;
+  @Column({ name: 'category_id', type: 'char', length: 36 })
+  categoryId: string;
 
   @Column({ type: 'varchar', length: 255 })
   name: string;
