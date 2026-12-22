@@ -3,6 +3,25 @@ import { Transform } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { PaginationDto } from '../../common/dto/pagination.dto';
 
+/**
+ * Usa o valor bruto (`obj[key]`) porque, com `enableImplicitConversion`,
+ * o class-transformer já converte `'false'` em `Boolean('false') === true`
+ * antes do @Transform.
+ */
+const toOptionalBoolean = ({
+  obj,
+  key,
+}: {
+  obj: Record<string, unknown>;
+  key: string;
+}): boolean | undefined => {
+  const raw = obj[key];
+  if (raw === 'true' || raw === true || raw === 1 || raw === '1') return true;
+  if (raw === 'false' || raw === false || raw === 0 || raw === '0')
+    return false;
+  return undefined;
+};
+
 export class BookFilterDto extends PaginationDto {
   @ApiPropertyOptional({
     example: 'Naruto',
@@ -33,13 +52,7 @@ export class BookFilterDto extends PaginationDto {
     description: 'Filtrar livros marcados como lidos pelo usuário autenticado',
   })
   @IsOptional()
-  @Transform(({ value }) =>
-    value === 'true' || value === true || value === 1 || value === '1'
-      ? true
-      : value === 'false' || value === false || value === 0 || value === '0'
-        ? false
-        : undefined,
-  )
+  @Transform(toOptionalBoolean)
   @IsBoolean()
   hasRead?: boolean;
 
@@ -49,13 +62,7 @@ export class BookFilterDto extends PaginationDto {
       'Filtrar livros marcados como comprados pelo usuário autenticado',
   })
   @IsOptional()
-  @Transform(({ value }) =>
-    value === 'true' || value === true || value === 1 || value === '1'
-      ? true
-      : value === 'false' || value === false || value === 0 || value === '0'
-        ? false
-        : undefined,
-  )
+  @Transform(toOptionalBoolean)
   @IsBoolean()
   haveBought?: boolean;
 }
